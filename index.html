@@ -1,322 +1,255 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>احتراف التعليم عن بعد</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
-<meta name="description" content="منصة دورة احتراف التعليم عن بعد من Smart Education Maroc: الحصص المباشرة وتسجيلات الحصص للمتدربين.">
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>احتراف التعليم عن بعد</title>
+<meta name="description" content="منصة دورة احتراف التعليم عن بعد من Smart Education Maroc: الحصص، الدلائل ومنتدى النقاش للمتدربين.">
 <meta property="og:title" content="احتراف التعليم عن بعد · Smart Education Maroc">
 <meta property="og:description" content="خبرتك تستحق أن تصل إلى أي مكان في العالم">
 <meta property="og:image" content="assets/about.jpg">
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/logo.png">
-</head><body><style>
-/* Layout: شريط هوية برتقالي/أزرق في الأعلى مع الشعار، ثم شبكة أزرار الحصص كبطاقات مرقّمة بترتيبها الحقيقي */
-:root{
-  --bg:#f6f7fb; --surface:#ffffff; --ink:#18214f; --muted:#5b6386;
-  --orange:#ef8a1f; --orange-ink:#b4610a; --navy:#1c2a6e; --blue:#2f6fe0; --gold:#d6a21e;
-  --line:#e2e5f0; --locked:#eef0f6; --on-accent:#ffffff;
-  --display:"El Messiri","IBM Plex Sans Arabic",Tahoma,sans-serif;
-  --body:"IBM Plex Sans Arabic",Tahoma,"Segoe UI",sans-serif;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0f1430; --surface:#182046; --ink:#eef1ff; --muted:#a6aed3;
-  --orange:#f5a14a; --orange-ink:#f5a14a; --navy:#0b1029; --blue:#7aa6ff; --gold:#e8bd4c;
-  --line:#2a3462; --locked:#1d2650; --on-accent:#1a1300; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0f1430; --surface:#182046; --ink:#eef1ff; --muted:#a6aed3;
-  --orange:#f5a14a; --orange-ink:#f5a14a; --navy:#0b1029; --blue:#7aa6ff; --gold:#e8bd4c;
-  --line:#2a3462; --locked:#1d2650; --on-accent:#1a1300; color-scheme:dark}
-*{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.7}
-.wrap{max-width:980px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-header{background:var(--navy);color:#fff;position:relative;overflow:hidden}
-header::after{content:"";position:absolute;inset:auto 0 0 0;height:6px;background:linear-gradient(90deg,var(--orange) 0 40%,var(--gold) 40% 70%,#e0322b 70% 100%)}
-header::before{content:"";position:absolute;inset:0;background:linear-gradient(to left,rgba(20,30,85,.86) 0%,rgba(20,30,85,.74) 30%,rgba(20,30,85,.5) 52%,rgba(20,30,85,.12) 78%,rgba(20,30,85,0) 100%),url(assets/hero.jpg) center 30% / cover no-repeat;pointer-events:none}
-header .hero{min-height:clamp(320px,34vw,460px)}
-header .hero-text{flex:0 1 560px;position:relative;z-index:1}
-header .hero{position:static;align-items:flex-end;padding-bottom:56px}
-header .logo{position:absolute;top:0;left:0;z-index:2;width:clamp(150px,17vw,220px);height:clamp(150px,17vw,220px);padding:0;border-radius:0 0 100% 0;background:rgba(255,255,255,.97);box-shadow:0 0 0 6px #ef8a1f,0 0 0 11px rgba(214,162,30,.85),0 12px 34px rgba(0,0,0,.35)}
-header .logo img{position:absolute;top:9%;left:9%;width:60%;height:60%;border-radius:50%;object-fit:contain}
-header .tag{margin-bottom:0;max-width:none}
-.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,40px);align-items:center;margin-bottom:34px;padding:clamp(16px,2.5vw,26px);background:var(--surface);border:1px solid var(--line);border-radius:18px}
-.about-text{min-width:0}
-.locked main,.locked footer{display:none}
-html:not(.locked) .gate{display:none}
-.gate{padding-block:40px 64px}
-.gate-card{max-width:440px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,30px);box-shadow:0 24px 50px -30px rgba(10,16,48,.5)}
-.gate-card h2{font-family:var(--display);font-size:26px;margin:0 0 6px}
-.gate-card>p{margin:0 0 18px;color:var(--muted);font-size:15px}
-.gate label{display:block;font-weight:600;font-size:14px;margin:0 0 6px}
-.gate input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;margin-bottom:14px}
-.gate input:focus{outline:2px solid var(--blue);outline-offset:1px}
-#gEmail{direction:ltr;text-align:left}
-#gCode{direction:ltr;text-align:center;letter-spacing:.15em;text-transform:uppercase}
-.gate button{width:100%;padding:13px;border:0;border-radius:12px;background:var(--orange);color:var(--on-accent);font:inherit;font-weight:700;font-size:17px;cursor:pointer}
-.gate button:disabled{opacity:.6;cursor:wait}
-.gate button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.gate-err{min-height:1.5em;margin:10px 0 0;color:#e0322b;font-size:14px;text-align:center}
-.gate-help{margin:14px 0 0;font-size:13px;color:var(--muted);text-align:center}
-.gate-help span{direction:ltr;unicode-bidi:isolate;user-select:all;font-weight:600;color:var(--ink)}
-.logout{background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:4px 14px;font:inherit;font-size:13px;cursor:pointer;margin-inline-start:10px}
-.about-kicker{margin:0 0 4px;color:var(--orange-ink);font-weight:600;font-size:14px}
-.about-text h2{font-family:var(--display);font-size:clamp(24px,3vw,30px);line-height:1.3;margin:0 0 12px;text-wrap:balance}
-.about-text p{margin:0 0 16px}
-.about-axes{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.about-axes li{display:flex;align-items:center;gap:10px;font-weight:500}
-.about-axes li::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 4px rgba(239,138,31,.18)}
-.about figure{margin:0;border-radius:14px;overflow:hidden;aspect-ratio:1/1;max-width:100%;box-shadow:0 22px 44px -24px rgba(10,16,48,.65);border:3px solid var(--gold)}
-.about figure img{display:block;width:100%;height:100%;object-fit:cover}
-@media (max-width:720px){.about{grid-template-columns:1fr}.about figure{order:-1;max-width:460px;margin-inline:auto;width:100%}}
-header .hero-text{position:static;display:flex;flex-direction:column;align-items:center;text-align:center}
-header .hero-text h1,header .tag{position:relative;z-index:1}
-header .eyebrow{position:absolute;z-index:2;top:24px;right:max(28px,env(safe-area-inset-right,0px));font-size:14px;letter-spacing:.14em}
-@media (max-width:760px){header .eyebrow{top:14px;right:max(16px,env(safe-area-inset-right,0px));font-size:10px;letter-spacing:.06em}}
-header .hero{padding-bottom:22px}
-@media (min-width:761px){header .hero-text{flex:0 1 auto}header .tag{white-space:nowrap}}
-@media (max-width:760px){header .logo{width:112px;height:112px;box-shadow:0 0 0 4px #ef8a1f,0 0 0 8px rgba(214,162,30,.85),0 8px 22px rgba(0,0,0,.35)}}
-header .hero-text h1,header .tag,header .eyebrow{text-shadow:0 2px 12px rgba(8,12,40,.85),0 0 2px rgba(8,12,40,.6)}
-header .chip{background:rgba(14,22,64,.55);backdrop-filter:blur(3px)}
-@media (max-width:760px){header::before{background:linear-gradient(to top,#1c2a6e 0%,rgba(28,42,110,.95) 48%,rgba(28,42,110,.35) 78%,rgba(28,42,110,.1) 100%),url(assets/hero.jpg) 28% top / cover no-repeat}header .hero{min-height:0;padding-top:min(56vw,300px)}}
-.hero{position:relative;display:flex;align-items:center;gap:28px;padding-block:40px 52px;flex-wrap:wrap}
-.tag{margin:0 0 14px;font-size:clamp(15px,2.2vw,18px);color:#dfe5ff;max-width:34ch}
-.hero-art{flex:0 1 400px;min-width:0;max-width:100%}
-.hero-art svg{display:block;width:100%;height:auto}
-@media (max-width:760px){.hero-art{flex-basis:100%;max-width:420px;margin-inline:auto}}
-.logo{width:132px;height:132px;flex:none;border-radius:50%;background:#fff;padding:6px;box-shadow:0 0 0 4px var(--orange)}
-.logo img{width:100%;height:100%;object-fit:contain;border-radius:50%}
-.hero-text{flex:1;min-width:0}
-.eyebrow{font-size:13px;letter-spacing:.04em;color:#ffc27a;font-weight:600}
-h1{font-family:var(--display);font-size:clamp(32px,6vw,52px);line-height:1.2;margin:4px 0 10px;text-wrap:balance}
-h1 span{color:var(--orange)}
-.meta{display:flex;flex-wrap:wrap;gap:8px}
-.chip{font-size:13px;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18)}
-main{padding-block:36px 56px}
-.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
-h2{font-family:var(--display);font-size:26px;margin:0}
-.count{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
-.s{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:14px;background:var(--surface);border:1px solid var(--line);color:inherit;text-decoration:none;transition:transform .15s,border-color .15s,box-shadow .15s;min-width:0}
-a.s:hover,a.s:focus-visible{transform:translateY(-2px);border-color:var(--orange);box-shadow:0 8px 22px -12px var(--orange);outline:none}
-a.s:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.num{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-size:20px;font-weight:700;background:var(--orange);color:var(--on-accent);font-variant-numeric:tabular-nums}
-.info{flex:1;min-width:0}
-.name{font-weight:600;font-size:17px;display:block}
-.sub{color:var(--muted);font-size:13px;display:block;overflow-wrap:anywhere}
-.go{flex:none;font-size:13px;font-weight:600;color:var(--orange-ink);white-space:nowrap}
-.s.new .num{background:var(--gold)}
-.badge{display:inline-block;font-size:11px;font-weight:600;color:var(--on-accent);background:var(--blue);border-radius:6px;padding:0 7px;margin-inline-start:6px;vertical-align:2px}
-.s.extra{border-color:var(--blue);border-style:solid;background:var(--surface)}
-.s.extra .num{background:var(--blue);font-size:22px}
-.s.extra .go{color:var(--blue)}
-.s.locked{background:var(--locked);border-style:dashed;cursor:default}
-.s.locked .num{background:transparent;color:var(--muted);border:2px dashed var(--muted)}
-.s.locked .go{color:var(--muted)}
-.note{margin-top:28px;padding:14px 18px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:14px}
-footer{border-top:1px solid var(--line);padding-block:18px;color:var(--muted);font-size:13px;text-align:center}
-.live{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:20px 22px;margin-bottom:32px;border-radius:16px;background:var(--surface);border:2px solid var(--orange);box-shadow:0 10px 28px -18px var(--orange)}
-.live-ic{flex:none;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--orange);color:var(--on-accent)}
-.live-txt{flex:1;min-width:220px}
-.live-txt h2{font-size:22px;margin:0 0 4px}
-.slots{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.slot{font-size:14px;font-weight:600;padding:4px 12px;border-radius:999px;background:var(--locked);border:1px solid var(--line);font-variant-numeric:tabular-nums}
-.slot.next{background:var(--orange);border-color:var(--orange);color:var(--on-accent)}
-.live-state{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:14px;font-weight:600;color:var(--muted);margin-bottom:2px}
-.dot{width:10px;height:10px;border-radius:50%;background:var(--gold);flex:none}
-.cd{font-variant-numeric:tabular-nums;color:var(--ink)}
-.live.on{border-color:#e0322b;box-shadow:0 10px 28px -16px #e0322b}
-.live.on .live-state{color:#e0322b}
-.live.on .dot{background:#e0322b;animation:pulse 1.4s infinite}
-.live.on .live-ic{background:#e0322b;color:#fff}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(224,50,43,.55)}100%{box-shadow:0 0 0 10px rgba(224,50,43,0)}}
-@media (prefers-reduced-motion:reduce){.live.on .dot{animation:none}}
-.join{flex:none;display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:12px;background:var(--blue);color:#fff;font-weight:600;font-size:16px;text-decoration:none;transition:transform .15s,box-shadow .15s}
-.join:hover{transform:translateY(-2px);box-shadow:0 8px 20px -10px var(--blue)}
-.join:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
-:root[data-theme="dark"] .join{color:#0f1430}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .join{color:#0f1430}}
-@media (max-width:520px){.join{width:100%;justify-content:center}}
-@media (max-width:520px){.hero{gap:18px}.logo{width:96px;height:96px}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="booting">
 
-<div dir="rtl" lang="ar">
-<script>window.SEM_H=["fea422bb46f1d359238143d33db3f5f116694af46396d4e4faedb76abf5c5dfb","a64069c7bd5d96e9a76fe03f8a68eaad8408fea1bbdb619bcb6f488c2a0f2d54","61cd85816f0f99b8f1bd1233686334fab8d411d732af02098885ceef09571633","5b42772a6acaf9ce5fc1f2f25fcbcfa23cc540c4d825697c67dbf429181a330d","52d6962ebe9843be7c79b71a734c2c1493fed7d6bb9133a4c694658288a485bb","8cbeacb073598a2947d957d0b2ea7f80ff21071bd6f300e0407e4e89d80fcea6"];(function(){var ok=false;try{var h=localStorage.getItem('sem_auth');ok=!!h&&SEM_H.indexOf(h)>-1}catch(e){}if(!ok)document.documentElement.classList.add('locked')})();</script>
 <header>
   <div class="wrap hero">
     <div class="logo"><img src="assets/logo.png" alt="شعار Smart Education Maroc"></div>
     <div class="hero-text">
       <div class="eyebrow">SMART EDUCATION MAROC · S.E.M</div>
       <h1>احتراف <span>التعليم عن بعد</span></h1>
-      <p class="tag">درِّس عن بُعد بثقة، وأتقن أدوات التعليم الرقمي</p>
-    </div>
-    <div class="hero-art" aria-hidden="true" hidden>
-      <svg viewBox="0 0 420 290" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <clipPath id="t1"><rect x="86" y="60" width="120" height="68" rx="8"/></clipPath>
-          <clipPath id="t2"><rect x="214" y="60" width="120" height="68" rx="8"/></clipPath>
-          <clipPath id="t3"><rect x="86" y="136" width="120" height="68" rx="8"/></clipPath>
-          <clipPath id="t4"><rect x="214" y="136" width="120" height="68" rx="8"/></clipPath>
-        </defs>
-        <circle cx="210" cy="140" r="128" fill="#ef8a1f" opacity=".12"/>
-        <path d="M70 238 A150 150 0 0 1 64 70" fill="none" stroke="#ef8a1f" stroke-width="5" stroke-linecap="round" opacity=".85"/>
-        <path d="M352 40 A150 150 0 0 1 380 200" fill="none" stroke="#d6a21e" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 9"/>
-        <rect x="72" y="44" width="276" height="176" rx="14" fill="#0e1640" stroke="#3a4a8c" stroke-width="2"/>
-        <rect x="86" y="60" width="120" height="68" rx="8" fill="#2f6fe0"/>
-        <g clip-path="url(#t1)" fill="#cfe0ff"><circle cx="146" cy="88" r="12"/><path d="M120 128 Q120 104 146 104 Q172 104 172 128 Z"/></g>
-        <rect x="86" y="60" width="120" height="68" rx="8" fill="none" stroke="#ef8a1f" stroke-width="3"/>
-        <rect x="214" y="60" width="120" height="68" rx="8" fill="#33407a"/>
-        <g clip-path="url(#t2)" fill="#a6b3e8"><circle cx="274" cy="88" r="12"/><path d="M248 128 Q248 104 274 104 Q300 104 300 128 Z"/></g>
-        <rect x="86" y="136" width="120" height="68" rx="8" fill="#33407a"/>
-        <g clip-path="url(#t3)" fill="#a6b3e8"><circle cx="146" cy="164" r="12"/><path d="M120 204 Q120 180 146 180 Q172 180 172 204 Z"/></g>
-        <rect x="214" y="136" width="120" height="68" rx="8" fill="#33407a"/>
-        <g clip-path="url(#t4)" fill="#a6b3e8"><circle cx="274" cy="164" r="12"/><path d="M248 204 Q248 180 274 180 Q300 180 300 204 Z"/></g>
-        <rect x="94" y="67" width="42" height="16" rx="8" fill="#e0322b"/>
-        <circle cx="103" cy="75" r="3" fill="#fff"/>
-        <text x="128" y="79" font-family="Arial,sans-serif" font-size="9" font-weight="700" fill="#fff" text-anchor="end">LIVE</text>
-        <path d="M40 220 H380 L364 238 H56 Z" fill="#c9d1ee"/>
-        <rect x="186" y="220" width="48" height="6" rx="3" fill="#9aa6d6"/>
-        <g transform="translate(354 26)"><path d="M0 14 L26 2 L52 14 L26 26 Z" fill="#d6a21e"/><path d="M12 19 V31 Q26 39 40 31 V19 L26 26 Z" fill="#b8861a"/><path d="M48 16 V30" stroke="#d6a21e" stroke-width="2.5" stroke-linecap="round"/><circle cx="48" cy="32" r="3" fill="#ef8a1f"/></g>
-        <g transform="translate(18 104)"><circle cx="22" cy="22" r="22" fill="#ef8a1f"/><path d="M16 12 L32 22 L16 32 Z" fill="#fff"/></g>
-        <g transform="translate(352 150)"><path d="M0 8 Q0 0 8 0 H50 Q58 0 58 8 V30 Q58 38 50 38 H18 L8 48 V38 Q0 38 0 30 Z" fill="#fff"/><circle cx="17" cy="19" r="3.5" fill="#2f6fe0"/><circle cx="29" cy="19" r="3.5" fill="#2f6fe0"/><circle cx="41" cy="19" r="3.5" fill="#2f6fe0"/></g>
-        <g fill="#d6a21e"><path d="M40 40 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z"/><path d="M392 250 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5z"/><path d="M300 14 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z"/></g>
-        <g fill="none" stroke="#7aa6ff" stroke-width="3" stroke-linecap="round" opacity=".8"><path d="M18 262 a14 14 0 0 1 20 0"/><path d="M10 254 a26 26 0 0 1 36 0"/></g>
-        <circle cx="28" cy="268" r="3.5" fill="#7aa6ff"/>
-      </svg>
+      <p class="tag">درِّس عن بُعد بثقة، وأتقن أدوات التعليم الرقمي</p>
     </div>
   </div>
 </header>
 
-<section class="gate wrap" aria-labelledby="gTitle">
-  <form class="gate-card" id="gForm" novalidate>
-    <h2 id="gTitle">تسجيل الدخول</h2>
-    <p>أدخل بريدك الإلكتروني والكود السري الذي توصلت به من إدارة الدورة للوصول إلى الحصص والتسجيلات.</p>
-    <label for="gEmail">البريد الإلكتروني</label>
-    <input id="gEmail" type="email" autocomplete="email" inputmode="email" placeholder="name@gmail.com" required>
-    <label for="gCode">الكود السري</label>
-    <input id="gCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="SEM-XXXXX" required>
-    <button type="submit" id="gBtn">دخول إلى المنصة</button>
-    <p class="gate-err" id="gErr" role="alert"></p>
-    <p class="gate-help">لم تتوصل بالكود؟ تواصل مع إدارة الدورة: <span>0706600479</span></p>
-  </form>
+<!-- شاشة التحميل -->
+<section class="screen wrap" id="scrLoading"><p class="muted center">جارٍ التحميل…</p></section>
+
+<!-- شاشة الدخول -->
+<section class="screen gate wrap" id="scrLogin" hidden>
+  <div class="gate-card">
+    <h2>تسجيل الدخول</h2>
+    <p>ادخل بحساب Google الذي سجّلت به في الدورة للوصول إلى الحصص والدلائل ومنتدى النقاش.</p>
+    <button type="button" class="gbtn" id="btnLogin">
+      <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 38.2 44 33 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+      <span>الدخول بحساب Google</span>
+    </button>
+    <p class="gate-err" id="loginErr" role="alert"></p>
+    <p class="gate-help">مشكل في الدخول؟ تواصل مع إدارة الدورة: <span>0706600479</span></p>
+  </div>
 </section>
 
-<main class="wrap">
-  <section class="about" aria-labelledby="aboutTitle">
-    <div class="about-text">
-      <p class="about-kicker">عن الدورة</p>
-      <h2 id="aboutTitle">خبرتك تستحق أن تصل إلى أي مكان في العالم</h2>
-      <p>دورة تكوينية تمتد ثلاثة أشهر، بحصص مباشرة عبر Google Meet، موجّهة للأساتذة ولكل من يريد نقل خبرته ومهاراته إلى المتعلمين عبر الإنترنت باحتراف.</p>
-      <ul class="about-axes">
-        <li>تاريخ التعليم عن بعد وتطوره</li>
-        <li>عناصر نجاح التعليم عن بعد</li>
-        <li>احتراف Google Meet للحصص المباشرة</li>
-      </ul>
-    </div>
-    <figure><img src="assets/about.jpg" alt="كرة أرضية بقبعة تخرج تنطلق منها أسهم من بيت إلى أنحاء العالم، مع عنوان دورة احتراف التعليم عن بعد" loading="lazy"></figure>
-  </section>
-  <section class="live" id="live" aria-label="الحصص المباشرة">
-    <div class="live-ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></svg></div>
-    <div class="live-txt">
-      <div class="live-state" aria-live="polite"><span class="dot" aria-hidden="true"></span><span id="liveTag">الحصة المباشرة القادمة</span><span class="cd" id="cd"></span></div>
-      <h2 id="liveTitle">الحصص المباشرة</h2>
-      <div class="slots"><span class="slot" data-day="3">الأربعاء · 20:30 مساءً</span><span class="slot" data-day="6">السبت · 20:30 مساءً</span></div>
-    </div>
-    <a class="join" id="join" href="https://meet.google.com/tew-mugg-bkp" target="_blank" rel="noopener">حضور الحصة المباشرة ←</a>
-  </section>
-  <div class="sec-head">
-    <h2>حصص الدورة</h2>
-    <span class="count" id="count"></span>
+<!-- حساب غير مسجّل -->
+<section class="screen gate wrap" id="scrDenied" hidden>
+  <div class="gate-card">
+    <h2>هذا الحساب غير مسجّل في الدورة</h2>
+    <p>دخلت بالحساب <b id="deniedEmail" class="ltr"></b>، وهو غير موجود في لائحة متدربي الدورة. ادخل بالحساب الذي سجّلت به، أو تواصل مع الإدارة لإضافته.</p>
+    <button type="button" class="btn ghost wide" data-action="logout">الدخول بحساب آخر</button>
+    <p class="gate-help">إدارة الدورة: <span>0706600479</span></p>
   </div>
-  <div class="grid" id="grid"></div>
-  <p class="note">يظهر زر كل حصة هنا فور نشر رابطها. اضغط على الزر للالتحاق بالحصة أو مشاهدة تسجيلها. احتفظ برابط هذه الصفحة، فهو نفسه طيلة الدورة.</p>
-</main>
-<footer>© Smart Education Maroc · منصة دورة احتراف التعليم عن بعد <button type="button" class="logout" id="gOut">تسجيل الخروج</button></footer>
-<script>
-(function(){
-  var f=document.getElementById('gForm'),em=document.getElementById('gEmail'),cd=document.getElementById('gCode'),btn=document.getElementById('gBtn'),err=document.getElementById('gErr'),out=document.getElementById('gOut'),fails=0;
-  function hex(buf){return Array.prototype.map.call(new Uint8Array(buf),function(b){return('0'+b.toString(16)).slice(-2)}).join('')}
-  f.addEventListener('submit',function(e){
-    e.preventDefault();err.textContent='';
-    var e1=em.value.trim().toLowerCase(),c1=cd.value.trim().toUpperCase().replace(/\s+/g,'');
-    if(!e1||!c1){err.textContent='المرجو إدخال البريد الإلكتروني والكود السري.';return}
-    if(!(window.crypto&&crypto.subtle)){err.textContent='هذا المتصفح لا يدعم تسجيل الدخول. جرّب متصفح Chrome.';return}
-    btn.disabled=true;
-    crypto.subtle.digest('SHA-256',new TextEncoder().encode(e1+'|'+c1)).then(function(b){
-      var h=hex(b);
-      if(window.SEM_H.indexOf(h)>-1){try{localStorage.setItem('sem_auth',h)}catch(x){}document.documentElement.classList.remove('locked');cd.value='';window.scrollTo(0,0);btn.disabled=false;return}
-      fails++;
-      if(fails>=5){err.textContent='محاولات كثيرة. أعد المحاولة بعد 30 ثانية.';setTimeout(function(){fails=0;btn.disabled=false;err.textContent=''},30000);return}
-      err.textContent='البريد الإلكتروني أو الكود غير صحيح. تأكد منهما وأعد المحاولة.';btn.disabled=false;
-    },function(){err.textContent='تعذّر التحقق. أعد المحاولة.';btn.disabled=false});
-  });
-  out.addEventListener('click',function(){try{localStorage.removeItem('sem_auth')}catch(x){}document.documentElement.classList.add('locked');window.scrollTo(0,0)});
-})();
-</script>
+</section>
+
+<!-- التطبيق -->
+<div class="screen" id="scrApp" hidden>
+  <nav class="tabs" aria-label="أقسام المنصة">
+    <div class="wrap tabs-in">
+      <a href="#home" data-tab="home">الحصص</a>
+      <a href="#guides" data-tab="guides">الدلائل</a>
+      <a href="#forum" data-tab="forum">منتدى النقاش</a>
+      <a href="#admin" data-tab="admin" id="tabAdmin" hidden>لوحة التحكم</a>
+      <span class="who"><span id="whoName"></span><button type="button" class="link" data-action="logout">خروج</button></span>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <!-- الحصص -->
+    <section class="view" id="view-home">
+      <section class="about" aria-labelledby="aboutTitle">
+        <div class="about-text">
+          <p class="about-kicker">عن الدورة</p>
+          <h2 id="aboutTitle">خبرتك تستحق أن تصل إلى أي مكان في العالم</h2>
+          <p>دورة تكوينية تمتد ثلاثة أشهر، بحصص مباشرة عبر Google Meet، موجّهة للأساتذة ولكل من يريد نقل خبرته ومهاراته إلى المتعلمين عبر الإنترنت باحتراف.</p>
+          <ul class="about-axes">
+            <li>تاريخ التعليم عن بعد وتطوره</li>
+            <li>عناصر نجاح التعليم عن بعد</li>
+            <li>احتراف Google Meet للحصص المباشرة</li>
+          </ul>
+        </div>
+        <figure><img src="assets/about.jpg" alt="كرة أرضية بقبعة تخرج تنطلق منها أسهم من بيت إلى أنحاء العالم، مع عنوان دورة احتراف التعليم عن بعد" loading="lazy"></figure>
+      </section>
+
+      <section class="live" id="live" aria-label="الحصص المباشرة">
+        <div class="live-ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></svg></div>
+        <div class="live-txt">
+          <div class="live-state" aria-live="polite"><span class="dot" aria-hidden="true"></span><span id="liveTag">الحصة المباشرة القادمة</span><span class="cd" id="cd"></span></div>
+          <h2 id="liveTitle">الحصص المباشرة</h2>
+          <div class="slots"><span class="slot" data-day="3">الأربعاء · 20:30 مساءً</span><span class="slot" data-day="6">السبت · 20:30 مساءً</span></div>
+        </div>
+        <a class="join" id="join" href="#" target="_blank" rel="noopener">حضور الحصة المباشرة ←</a>
+      </section>
+
+      <div class="sec-head">
+        <h2>حصص الدورة</h2>
+        <span class="count" id="count"></span>
+      </div>
+      <div class="grid" id="sessionsList"></div>
+    </section>
+
+    <!-- الدلائل -->
+    <section class="view" id="view-guides" hidden>
+      <div class="sec-head">
+        <h2>الدلائل والمراجع</h2>
+        <span class="count" id="guidesCount"></span>
+      </div>
+      <div class="filters" id="guideFilters"></div>
+      <div class="guides" id="guidesList"></div>
+    </section>
+
+    <!-- المنتدى -->
+    <section class="view" id="view-forum" hidden>
+      <div id="forumList">
+        <div class="sec-head">
+          <h2>منتدى النقاش</h2>
+          <button type="button" class="btn" id="btnAsk">طرح سؤال جديد</button>
+        </div>
+        <form class="card form" id="askForm" hidden>
+          <label for="askTitle">عنوان السؤال</label>
+          <input id="askTitle" maxlength="160" required placeholder="مثال: كيف أشارك الشاشة في Google Meet؟">
+          <label for="askBody">التفاصيل</label>
+          <textarea id="askBody" rows="5" maxlength="4000" required placeholder="اشرح سؤالك بوضوح…"></textarea>
+          <div class="row-btns"><button type="submit" class="btn">نشر السؤال</button><button type="button" class="btn ghost" id="askCancel">إلغاء</button></div>
+          <p class="form-msg" id="askMsg" role="status"></p>
+        </form>
+        <div class="filters" id="forumFilters">
+          <button type="button" class="chip-f on" data-f="all">كل الأسئلة</button>
+          <button type="button" class="chip-f" data-f="open">بدون جواب</button>
+          <button type="button" class="chip-f" data-f="mine">أسئلتي</button>
+        </div>
+        <div class="threads" id="threads"></div>
+      </div>
+      <div id="threadView" hidden>
+        <button type="button" class="link back" id="threadBack">→ العودة إلى المنتدى</button>
+        <article class="card thread-main" id="threadMain"></article>
+        <h3 class="replies-h" id="repliesH">الأجوبة</h3>
+        <div class="replies" id="replies"></div>
+        <form class="card form" id="replyForm">
+          <label for="replyBody">أضف جوابًا أو تعليقًا</label>
+          <textarea id="replyBody" rows="4" maxlength="4000" required></textarea>
+          <div class="row-btns"><button type="submit" class="btn">إرسال</button></div>
+          <p class="form-msg" id="replyMsg" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- لوحة التحكم -->
+    <section class="view" id="view-admin" hidden>
+      <div class="sec-head"><h2>لوحة التحكم</h2></div>
+      <div class="subtabs" role="tablist">
+        <button type="button" class="chip-f on" data-sub="sessions">الحصص</button>
+        <button type="button" class="chip-f" data-sub="guides">الدلائل</button>
+        <button type="button" class="chip-f" data-sub="forum">أسئلة المنتدى <span class="pill" id="openCount" hidden></span></button>
+        <button type="button" class="chip-f" data-sub="members">المتدربون</button>
+        <button type="button" class="chip-f" data-sub="settings">الإعدادات</button>
+      </div>
+
+      <!-- إدارة الحصص -->
+      <div class="sub" id="sub-sessions">
+        <div class="seed card" id="seedBox" hidden>
+          <p><b>المنصة فارغة.</b> استورد الحصص العشر الحالية ولائحة المتدربين الخمسة دفعة واحدة.</p>
+          <button type="button" class="btn" id="btnSeed">استيراد البيانات الحالية</button>
+          <p class="form-msg" id="seedMsg" role="status"></p>
+        </div>
+        <form class="card form" id="sesForm">
+          <h3 id="sesFormTitle">إضافة حصة</h3>
+          <input type="hidden" id="sesId">
+          <div class="grid2">
+            <div><label for="sesKind">النوع</label>
+              <select id="sesKind"><option value="rec">حصة</option><option value="extra">توضيح تكميلي</option></select></div>
+            <div><label for="sesN" id="sesNLabel">رقم الحصة</label><input id="sesN" type="number" min="1" step="1" inputmode="numeric"></div>
+          </div>
+          <label for="sesTitle">العنوان <span class="muted">(اختياري)</span></label>
+          <input id="sesTitle" maxlength="160" placeholder="مثال: احتراف Google Meet">
+          <label for="sesNote">وصف قصير</label>
+          <input id="sesNote" maxlength="200" placeholder="مثال: تسجيل الحصة · 25 نونبر 2026">
+          <label for="sesUrl">رابط التسجيل (Google Drive أو YouTube)</label>
+          <input id="sesUrl" type="url" class="ltr" placeholder="https://drive.google.com/…">
+          <fieldset class="atts">
+            <legend>المرفقات</legend>
+            <div id="attRows"></div>
+            <button type="button" class="btn ghost sm" id="btnAddAtt">+ إضافة مرفق</button>
+          </fieldset>
+          <div class="row-btns"><button type="submit" class="btn" id="sesSave">حفظ الحصة</button><button type="button" class="btn ghost" id="sesReset" hidden>إلغاء التعديل</button></div>
+          <p class="form-msg" id="sesMsg" role="status"></p>
+        </form>
+        <div class="admin-list" id="adminSessions"></div>
+      </div>
+
+      <!-- إدارة الدلائل -->
+      <div class="sub" id="sub-guides" hidden>
+        <form class="card form" id="gdForm">
+          <h3 id="gdFormTitle">إضافة دليل</h3>
+          <input type="hidden" id="gdId">
+          <label for="gdTitle">العنوان</label>
+          <input id="gdTitle" maxlength="160" required>
+          <label for="gdDesc">وصف قصير</label>
+          <input id="gdDesc" maxlength="300">
+          <div class="grid2">
+            <div><label for="gdCat">التصنيف</label><input id="gdCat" maxlength="60" list="gdCats" placeholder="مثال: أدلة Google Meet"><datalist id="gdCats"></datalist></div>
+            <div><label for="gdType">نوع الملف</label>
+              <select id="gdType"><option value="pdf">PDF</option><option value="slides">عرض تقديمي</option><option value="doc">مستند</option><option value="video">فيديو</option><option value="link">رابط</option></select></div>
+          </div>
+          <label for="gdUrl">رابط الملف (Google Drive)</label>
+          <input id="gdUrl" type="url" class="ltr" required placeholder="https://drive.google.com/…">
+          <div class="row-btns"><button type="submit" class="btn">حفظ الدليل</button><button type="button" class="btn ghost" id="gdReset" hidden>إلغاء التعديل</button></div>
+          <p class="form-msg" id="gdMsg" role="status"></p>
+        </form>
+        <div class="admin-list" id="adminGuides"></div>
+      </div>
+
+      <!-- أسئلة المنتدى -->
+      <div class="sub" id="sub-forum" hidden>
+        <p class="muted">الأسئلة التي لم تُجب بعد تظهر أولًا. افتح السؤال للإجابة عليه، أو احذفه مباشرة.</p>
+        <div class="admin-list" id="adminThreads"></div>
+      </div>
+
+      <!-- المتدربون -->
+      <div class="sub" id="sub-members" hidden>
+        <form class="card form" id="memForm">
+          <h3>إضافة متدرب</h3>
+          <div class="grid2">
+            <div><label for="memName">الاسم</label><input id="memName" maxlength="80" required></div>
+            <div><label for="memEmail">بريد Gmail</label><input id="memEmail" type="email" class="ltr" required></div>
+          </div>
+          <div class="row-btns"><button type="submit" class="btn">إضافة</button></div>
+          <p class="form-msg" id="memMsg" role="status"></p>
+        </form>
+        <div class="admin-list" id="adminMembers"></div>
+      </div>
+
+      <!-- الإعدادات -->
+      <div class="sub" id="sub-settings" hidden>
+        <form class="card form" id="setForm">
+          <h3>رابط الحصة المباشرة</h3>
+          <label for="setMeet">رابط Google Meet</label>
+          <input id="setMeet" type="url" class="ltr" required placeholder="https://meet.google.com/…">
+          <div class="row-btns"><button type="submit" class="btn">حفظ</button></div>
+          <p class="form-msg" id="setMsg" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
 </div>
 
-<script id="sessions" type="application/json">[{"n": 1, "url": "https://drive.google.com/file/d/1sU6LqDebND1JqfZMI3TO2YIRZYdlhclr/view?usp=sharing", "note": "تسجيل الحصة للمراجعة", "kind": "rec"}, {"n": 2, "url": "https://drive.google.com/file/d/1AQhKUk6usrGfQKcgxQfSi2-CQ7wCOH2J/view?usp=sharing", "note": "تسجيل الحصة للمراجعة", "kind": "rec"}, {"n": 3, "url": "https://drive.google.com/file/d/1xQWcQJCC25iOfBp-KIhq62mxEqPUi7P5/view?usp=sharing", "note": "تسجيل الحصة · 29 أكتوبر 2026", "kind": "rec"}, {"n": 4, "url": "https://drive.google.com/file/d/1AWNTva2np-2MivmQHhJpTeE2pN3iQZ0v/view?usp=sharing", "note": "تسجيل الحصة · 29 أكتوبر 2026", "kind": "rec"}, {"n": 5, "url": "https://drive.google.com/file/d/1bkJwLzZ1DaSDzq1Nypng07QJA-U0fmb7/view?usp=sharing", "note": "تسجيل الحصة · 4 نونبر 2026", "kind": "rec"}, {"n": 6, "url": "https://drive.google.com/file/d/1Sy9huZ06EbbgXr0L3lRd4OwSxk3DYMLg/view?usp=sharing", "note": "تسجيل الحصة · 7 نونبر 2026", "kind": "rec"}, {"n": 7, "url": "https://drive.google.com/file/d/1tbYagoOG10gLuMDeCYu05_W6r--4VuVS/view?usp=sharing", "note": "تسجيل الحصة · 11 نونبر 2026", "kind": "rec"}, {"n": 8, "url": "https://drive.google.com/file/d/19-RFZnfMlyf8Sl7VBPB-moT-QN7Ucc2w/view?usp=sharing", "note": "تسجيل الحصة · 18 نونبر 2026", "kind": "rec"}, {"n": 9, "url": "https://drive.google.com/file/d/1sa9AYroqg-qiGO-m1a_q9WGMI-k7VOq9/view?usp=sharing", "note": "تسجيل الحصة · 21 نونبر 2026", "kind": "rec"}, {"n": 10, "url": "https://drive.google.com/file/d/1yLjjRf3EDc7Ewisl4fq-Q8l3CxTNvlGs/view?usp=sharing", "note": "تسجيل الحصة · 25 نونبر 2026", "kind": "rec"}, {"n": 11, "url": "https://drive.google.com/file/d/1yZlaQynLVEbVsGFC2t-seg0T-QZEKNfK/view?usp=sharing", "note": "تسجيل الحصة · 29 نونبر 2026", "kind": "rec"}, {"kind": "extra", "after": 5, "url": "https://drive.google.com/file/d/1lpwZLHBhQF6LDtkuCbJpEuTNwJ72h0EH/view?usp=sharing", "title": "توضيح تكميلي", "note": "كيفية مغادرة فصل على Google Classroom"}]</script>
-<script>
-(function(){
-  var ORD=["الأولى","الثانية","الثالثة","الرابعة","الخامسة","السادسة","السابعة","الثامنة","التاسعة","العاشرة","الحادية عشرة","الثانية عشرة","الثالثة عشرة","الرابعة عشرة","الخامسة عشرة","السادسة عشرة","السابعة عشرة","الثامنة عشرة","التاسعة عشرة","العشرون","الحادية والعشرون","الثانية والعشرون","الثالثة والعشرون","الرابعة والعشرون"];
-  function ord(n){return ORD[n-1]||("رقم "+n)}
-  var list=[];try{list=JSON.parse(document.getElementById("sessions").textContent)||[]}catch(e){}
-  var extras=list.filter(function(s){return s.kind==="extra"});list=list.filter(function(s){return s.kind!=="extra"});
-  list.sort(function(a,b){return a.n-b.n});
-  var grid=document.getElementById("grid");
-  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
-  var last=list.length?list[list.length-1].n:0;
-  list.forEach(function(s){
-    var a=el("a","s"+(s.n===last?" new":""));a.href=s.url;a.target="_blank";a.rel="noopener";
-    a.appendChild(el("span","num",String(s.n)));
-    var i=el("span","info");var nm=el("span","name","الحصة "+ord(s.n));
-    if(s.n===last){nm.appendChild(el("span","badge","جديد"))}
-    i.appendChild(nm);i.appendChild(el("span","sub",s.note||s.date||""));a.appendChild(i);
-    a.appendChild(el("span","go",s.kind==="rec"?"مشاهدة ←":"دخول ←"));grid.appendChild(a);
-    extras.forEach(function(x){if(x.after!==s.n)return;var b=el("a","s extra");b.href=x.url;b.target="_blank";b.rel="noopener";b.appendChild(el("span","num","+"));var j=el("span","info");j.appendChild(el("span","name",x.title||"توضيح تكميلي"));j.appendChild(el("span","sub",x.note||""));b.appendChild(j);b.appendChild(el("span","go","مشاهدة ←"));grid.appendChild(b)});
-  });
-  var nx=el("div","s locked");nx.appendChild(el("span","num",String(last+1)));
-  var i2=el("span","info");i2.appendChild(el("span","name","الحصة "+ord(last+1)));i2.appendChild(el("span","sub","سيظهر الرابط هنا فور توصلنا به"));nx.appendChild(i2);
-  nx.appendChild(el("span","go","قريبًا"));grid.appendChild(nx);
-  document.getElementById("count").textContent=list.length?("الحصص المنشورة: "+list.length):"لم تُنشر أي حصة بعد";
-})();
-</script>
+<footer>© Smart Education Maroc · منصة دورة احتراف التعليم عن بعد</footer>
 
-<script>
-(function(){
-  /* العد التنازلي للحصص المباشرة: الأربعاء والسبت 20:30 بتوقيت المغرب */
-  var DAYS=[3,6],START=20*60+30,EARLY=15,DURATION=150,M=60000,D=86400000;
-  var DAYNAME=["الأحد","الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
-  function casaNow(){
-    try{var p={};new Intl.DateTimeFormat("en-US",{timeZone:"Africa/Casablanca",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});
-      return Date.UTC(+p.year,+p.month-1,+p.day,+p.hour%24,+p.minute,+p.second);}
-    catch(e){var d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),d.getHours(),d.getMinutes(),d.getSeconds())}
-  }
-  function nextStart(t){var d0=Math.floor(t/D)*D;for(var k=0;k<9;k++){var st=d0+k*D+START*M;if(DAYS.indexOf(new Date(st).getUTCDay())>-1&&st+DURATION*M>t)return st}return null}
-  var box=document.getElementById("live"),tag=document.getElementById("liveTag"),cd=document.getElementById("cd"),
-      title=document.getElementById("liveTitle"),join=document.getElementById("join"),slots=box?box.querySelectorAll(".slot"):[];
-  if(!box)return;
-  function tick(){
-    var t=casaNow(),st=nextStart(t);if(st==null)return;
-    var dow=new Date(st).getUTCDay(),live=t>=st-EARLY*M,started=t>=st;
-    box.classList.toggle("on",live);
-    for(var i=0;i<slots.length;i++)slots[i].classList.toggle("next",+slots[i].getAttribute("data-day")===dow);
-    if(live){
-      tag.textContent=started?"مباشر الآن":"تبدأ الحصة بعد لحظات";
-      title.textContent=started?"الحصة جارية الآن، التحق بها":"ادخل الآن وجرّب الصوت والكاميرا";
-      join.textContent=started?"انضم إلى الحصة الآن ←":"الدخول إلى قاعة الحصة ←";
-    }else{
-      tag.textContent="الحصة القادمة: "+DAYNAME[dow]+" 20:30 · بعد";
-      title.textContent="الحصص المباشرة";
-      join.textContent="حضور الحصة المباشرة ←";
-    }
-    var left=Math.max(0,st-t),dd=Math.floor(left/D),hh=Math.floor(left%D/3600000),mm=Math.ceil(left%3600000/M);
-    if(mm===60){hh++;mm=0}
-    var parts=[];if(dd)parts.push(dd===1?"يوم":dd===2?"يومين":dd+" أيام");if(hh||dd)parts.push(hh+" س");parts.push(mm+" د");
-    cd.textContent=started?"":(live?"":parts.join(" و "));
-    if(live&&!started)cd.textContent=mm+" د";
-  }
-  tick();setInterval(tick,20000);
-})();
-</script>
+<div class="toast" id="toast" role="status" hidden></div>
 
-</body></html>
+<script type="module" src="app.js"></script>
+</body>
+</html>

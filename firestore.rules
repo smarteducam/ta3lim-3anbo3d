@@ -1,0 +1,45 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null && request.auth.token.email_verified == true; }
+    function email() { return request.auth.token.email.lower(); }
+    // حسابات المدير: يجب أن تطابق ADMIN_EMAILS في firebase-config.js
+    function isAdmin() { return signedIn() && email() in ['jamalaitchikhe@gmail.com']; }
+    function isMember() { return signedIn() && (isAdmin() || exists(/databases/$(database)/documents/allowed/$(email()))); }
+
+    // لائحة المتدربين المسموح لهم
+    match /allowed/{em} {
+      allow read: if isAdmin() || (signedIn() && email() == em);
+      allow write: if isAdmin();
+    }
+
+    // الحصص، الدلائل، الإعدادات: قراءة للمتدربين، كتابة للمدير فقط
+    match /sessions/{id} { allow read: if isMember(); allow write: if isAdmin(); }
+    match /guides/{id}   { allow read: if isMember(); allow write: if isAdmin(); }
+    match /config/{id}   { allow read: if isMember(); allow write: if isAdmin(); }
+
+    // المنتدى
+    match /threads/{tid} {
+      allow read: if isMember();
+      allow create: if isMember()
+        && request.resource.data.authorUid == request.auth.uid
+        && request.resource.data.title is string && request.resource.data.title.size() > 0 && request.resource.data.title.size() <= 160
+        && request.resource.data.body is string && request.resource.data.body.size() > 0 && request.resource.data.body.size() <= 4000
+        && request.resource.data.replyCount == 0 && request.resource.data.answered == false;
+      allow update: if isAdmin()
+        || (isMember() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['replyCount', 'lastAt']));
+      allow delete: if isAdmin() || (isMember() && resource.data.authorUid == request.auth.uid && resource.data.replyCount == 0);
+
+      match /replies/{rid} {
+        allow read: if isMember();
+        allow create: if isMember()
+          && request.resource.data.authorUid == request.auth.uid
+          && request.resource.data.isAdmin == isAdmin()
+          && request.resource.data.body is string && request.resource.data.body.size() > 0 && request.resource.data.body.size() <= 4000;
+        allow update: if isAdmin();
+        allow delete: if isAdmin() || (isMember() && resource.data.authorUid == request.auth.uid);
+      }
+    }
+  }
+}
