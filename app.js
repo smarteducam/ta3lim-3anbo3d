@@ -530,9 +530,9 @@ $("btnSeed").onclick = async () => {
   } catch (x) { console.error(x); setMsg("seedMsg", "تعذّر الاستيراد: تأكد من نشر قواعد Firestore.", "err"); btn.disabled = false; }
 };
 
-/* ---------- عدّاد الحصة المباشرة (الأربعاء والسبت 20:30 بتوقيت المغرب) ---------- */
+/* ---------- عدّاد الحصة المباشرة (الأربعاء والأحد 20:30 بتوقيت المغرب) ---------- */
 (function () {
-  const DAYS = [3, 6], START = 20 * 60 + 30, EARLY = 15, DURATION = 150, M = 60000, D = 86400000;
+  const DAYS = [3, 0], START = 20 * 60 + 30, EARLY = 15, DURATION = 150, M = 60000, D = 86400000;
   const DAYNAME = ["الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
   function casaNow() {
     try { const p = {}; new Intl.DateTimeFormat("en-US", { timeZone: "Africa/Casablanca", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }).formatToParts(new Date()).forEach((x) => { p[x.type] = x.value; });
