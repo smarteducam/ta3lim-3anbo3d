@@ -19,6 +19,14 @@ service cloud.firestore {
     match /guides/{id}   { allow read: if isMember(); allow write: if isAdmin(); }
     match /config/{id}   { allow read: if isMember(); allow write: if isAdmin(); }
 
+    // مرفقات المنتدى (صور وملفات صغيرة)
+    match /files/{fid} {
+      allow read: if isMember();
+      allow create: if isMember() && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.data is string && request.resource.data.data.size() <= 1000000;
+      allow delete: if isAdmin() || (isMember() && resource.data.ownerUid == request.auth.uid);
+    }
+
     // المنتدى
     match /threads/{tid} {
       allow read: if isMember();
@@ -26,7 +34,8 @@ service cloud.firestore {
         && request.resource.data.authorUid == request.auth.uid
         && request.resource.data.title is string && request.resource.data.title.size() > 0 && request.resource.data.title.size() <= 160
         && request.resource.data.body is string && request.resource.data.body.size() > 0 && request.resource.data.body.size() <= 4000
-        && request.resource.data.replyCount == 0 && request.resource.data.answered == false;
+        && request.resource.data.replyCount == 0 && request.resource.data.answered == false
+        && (!('files' in request.resource.data) || request.resource.data.files.size() <= 3);
       allow update: if isAdmin()
         || (isMember() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['replyCount', 'lastAt']));
       allow delete: if isAdmin() || (isMember() && resource.data.authorUid == request.auth.uid && resource.data.replyCount == 0);
@@ -36,7 +45,8 @@ service cloud.firestore {
         allow create: if isMember()
           && request.resource.data.authorUid == request.auth.uid
           && request.resource.data.isAdmin == isAdmin()
-          && request.resource.data.body is string && request.resource.data.body.size() > 0 && request.resource.data.body.size() <= 4000;
+          && request.resource.data.body is string && request.resource.data.body.size() > 0 && request.resource.data.body.size() <= 4000
+          && (!('files' in request.resource.data) || request.resource.data.files.size() <= 3);
         allow update: if isAdmin();
         allow delete: if isAdmin() || (isMember() && resource.data.authorUid == request.auth.uid);
       }

@@ -163,17 +163,114 @@ function renderGuides() {
   $("guidesCount").textContent = state.guides.length ? ("عدد الدلائل: " + state.guides.length) : "";
 }
 
+
+/* ---------- مرفقات المنتدى (صور وملفات صغيرة تُحفظ في Firestore) ---------- */
+const MAX_FILES = 3, MAX_RAW = 700 * 1024, MAX_DATA = 980000;
+const fileCache = new Map();
+function readAsDataURL(blob) { return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(blob); }); }
+async function compressImage(file) {
+  if (file.type === "image/gif" && file.size <= MAX_RAW) return { data: await readAsDataURL(file), type: file.type };
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
+    let maxSide = 1800, q = 0.85;
+    for (let k = 0; k < 8; k++) {
+      const sc = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement("canvas"); c.width = Math.max(1, Math.round(img.naturalWidth * sc)); c.height = Math.max(1, Math.round(img.naturalHeight * sc));
+      const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+      const d = c.toDataURL("image/jpeg", q);
+      if (d.length <= MAX_DATA) return { data: d, type: "image/jpeg" };
+      if (q > 0.6) q -= 0.1; else maxSide = Math.round(maxSide * 0.8);
+    }
+    throw new Error("too-big");
+  } finally { URL.revokeObjectURL(url); }
+}
+async function prepFile(file) {
+  const isImg = /^image\//.test(file.type);
+  let name = file.name || ("لقطة-شاشة-" + Date.now() + ".jpg");
+  if (isImg) { const r = await compressImage(file); if (r.type === "image/jpeg" && !/\.jpe?g$/i.test(name)) name = name.replace(/\.[^.]+$/, "") + ".jpg"; return { name, type: r.type, data: r.data, isImage: true }; }
+  if (file.size > MAX_RAW) throw new Error("too-big");
+  return { name, type: file.type || "application/octet-stream", data: await readAsDataURL(file), isImage: false };
+}
+function makePicker(pre, textareaId) {
+  const input = $(pre + "Files"), prev = $(pre + "Prev"), msgId = pre + "Msg"; const items = [];
+  function render() {
+    prev.textContent = "";
+    items.forEach((it, i) => {
+      const c = el("div", "att-chip");
+      if (it.isImage) { const im = el("img"); im.src = it.data; im.alt = ""; c.appendChild(im); } else c.appendChild(el("span", "att-ic", "📄"));
+      c.appendChild(el("span", "att-n", it.name));
+      const x = el("button", "att-x", "×"); x.type = "button"; x.title = "إزالة"; x.onclick = () => { items.splice(i, 1); render(); }; c.appendChild(x);
+      prev.appendChild(c);
+    });
+  }
+  async function add(files) {
+    for (const f of files) {
+      if (items.length >= MAX_FILES) { setMsg(msgId, "يمكن إرفاق " + MAX_FILES + " ملفات على الأكثر.", "err"); break; }
+      try { items.push(await prepFile(f)); setMsg(msgId, ""); }
+      catch (e) { setMsg(msgId, "الملف «" + (f.name || "صورة") + "» كبير جدًا. الحد الأقصى للملفات غير الصور 700 كيلوبايت.", "err"); }
+    }
+    render();
+  }
+  input.addEventListener("change", () => { add([...input.files]); input.value = ""; });
+  $(textareaId).addEventListener("paste", (e) => {
+    const fs = [...(e.clipboardData ? e.clipboardData.files : [])].filter((f) => /^image\//.test(f.type));
+    if (fs.length) { e.preventDefault(); add(fs); }
+  });
+  return {
+    async upload() {
+      const out = [];
+      for (const it of items) {
+        const r = await addDoc(collection(db, "files"), { name: it.name, type: it.type, data: it.data, ownerUid: me.uid, createdAt: serverTimestamp() });
+        fileCache.set(r.id, it.data); out.push({ id: r.id, name: it.name, type: it.type, isImage: it.isImage });
+      }
+      return out;
+    },
+    clear() { items.length = 0; render(); },
+  };
+}
+async function fileData(id) {
+  if (fileCache.has(id)) return fileCache.get(id);
+  const s = await getDoc(doc(db, "files", id)); const d = s.exists() ? s.data().data : null; if (d) fileCache.set(id, d); return d;
+}
+function dataToBlobUrl(d) {
+  const [h, b64] = d.split(","); const mime = (h.match(/data:([^;]+)/) || [])[1] || "application/octet-stream";
+  const bin = atob(b64); const u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+  return URL.createObjectURL(new Blob([u8], { type: mime }));
+}
+function renderFiles(files) {
+  const wrap = el("div", "att-list");
+  (files || []).forEach((f) => {
+    if (f.isImage) {
+      const a = el("button", "att-img"); a.type = "button"; a.title = "فتح الصورة: " + f.name;
+      const im = el("img"); im.alt = f.name; im.loading = "lazy"; a.appendChild(im);
+      fileData(f.id).then((d) => { if (d) im.src = d; else a.replaceWith(el("span", "muted", "(صورة محذوفة)")); }).catch(() => {});
+      a.onclick = async () => { const d = await fileData(f.id); if (d) window.open(dataToBlobUrl(d), "_blank", "noopener"); };
+      wrap.appendChild(a);
+    } else {
+      const b = el("button", "att-file"); b.type = "button"; b.innerHTML = ICON_CLIP; b.appendChild(el("span", null, f.name));
+      b.onclick = async () => { const d = await fileData(f.id); if (!d) { toast("الملف غير متوفر"); return; } const u = dataToBlobUrl(d); const a = document.createElement("a"); a.href = u; a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); };
+      wrap.appendChild(b);
+    }
+  });
+  return wrap;
+}
+async function deleteFiles(files) { for (const f of files || []) { try { await deleteDoc(doc(db, "files", f.id)); } catch (e) { console.warn(e); } } }
+
 /* ---------- المنتدى ---------- */
+const askPicker = makePicker("ask", "askBody"), replyPicker = makePicker("reply", "replyBody");
 $("btnAsk").onclick = () => { $("askForm").hidden = false; $("askTitle").focus(); };
-$("askCancel").onclick = () => { $("askForm").hidden = true; setMsg("askMsg", ""); };
+$("askCancel").onclick = () => { $("askForm").hidden = true; setMsg("askMsg", ""); askPicker.clear(); };
 $("askForm").addEventListener("submit", async (e) => {
   e.preventDefault();
   const title = $("askTitle").value.trim(), body = $("askBody").value.trim();
   if (!title || !body) { setMsg("askMsg", "اكتب عنوان السؤال وتفاصيله.", "err"); return; }
   const btn = e.submitter; if (btn) btn.disabled = true;
   try {
-    await addDoc(collection(db, "threads"), { title, body, authorUid: me.uid, authorName: me.name, authorEmail: me.email, createdAt: serverTimestamp(), lastAt: serverTimestamp(), replyCount: 0, answered: false });
-    $("askTitle").value = ""; $("askBody").value = ""; $("askForm").hidden = true; setMsg("askMsg", ""); toast("نُشر سؤالك في المنتدى");
+    setMsg("askMsg", "جارٍ النشر…");
+    const files = await askPicker.upload();
+    await addDoc(collection(db, "threads"), { title, body, files, authorUid: me.uid, authorName: me.name, authorEmail: me.email, createdAt: serverTimestamp(), lastAt: serverTimestamp(), replyCount: 0, answered: false });
+    askPicker.clear(); $("askTitle").value = ""; $("askBody").value = ""; $("askForm").hidden = true; setMsg("askMsg", ""); toast("نُشر سؤالك في المنتدى");
   } catch (x) { console.error(x); setMsg("askMsg", "تعذّر نشر السؤال. أعد المحاولة.", "err"); }
   if (btn) btn.disabled = false;
 });
@@ -218,6 +315,7 @@ function renderThreadMain() {
   if (isAdmin || (t.authorUid === me.uid && !(t.replyCount > 0))) { const d = confirmBtn("حذف السؤال", () => deleteThread(t.id)); d.classList.add("del"); meta.appendChild(d); }
   box.appendChild(meta);
   box.appendChild(el("p", "body", t.body));
+  if (t.files && t.files.length) box.appendChild(renderFiles(t.files));
 }
 function renderReplies(items) {
   const list = $("replies"); list.textContent = "";
@@ -228,8 +326,8 @@ function renderReplies(items) {
     const who = el("b", null, r.authorName || "متدرب"); meta.appendChild(who);
     if (r.isAdmin) meta.appendChild(el("span", "badge-a", "المكوّن"));
     meta.appendChild(el("span", null, fmtDate(r.createdAt)));
-    if (isAdmin || r.authorUid === me.uid) { const d = confirmBtn("حذف", () => deleteReply(state.thread, r.id)); d.classList.add("del"); meta.appendChild(d); }
-    c.appendChild(meta); c.appendChild(el("p", "body", r.body)); list.appendChild(c);
+    if (isAdmin || r.authorUid === me.uid) { const d = confirmBtn("حذف", () => deleteReply(state.thread, r.id, r.files)); d.classList.add("del"); meta.appendChild(d); }
+    c.appendChild(meta); c.appendChild(el("p", "body", r.body)); if (r.files && r.files.length) c.appendChild(renderFiles(r.files)); list.appendChild(c);
   });
 }
 $("replyForm").addEventListener("submit", async (e) => {
@@ -237,19 +335,24 @@ $("replyForm").addEventListener("submit", async (e) => {
   const body = $("replyBody").value.trim(); if (!body || !state.thread) return;
   const btn = e.submitter; if (btn) btn.disabled = true;
   try {
-    await addDoc(collection(db, "threads", state.thread, "replies"), { body, authorUid: me.uid, authorName: isAdmin ? "إدارة الدورة" : me.name, authorEmail: me.email, isAdmin, createdAt: serverTimestamp() });
+    setMsg("replyMsg", "جارٍ الإرسال…");
+    const files = await replyPicker.upload();
+    await addDoc(collection(db, "threads", state.thread, "replies"), { body, files, authorUid: me.uid, authorName: isAdmin ? "إدارة الدورة" : me.name, authorEmail: me.email, isAdmin, createdAt: serverTimestamp() });
     const upd = { replyCount: increment(1), lastAt: serverTimestamp() }; if (isAdmin) upd.answered = true;
     await updateDoc(doc(db, "threads", state.thread), upd);
-    $("replyBody").value = ""; setMsg("replyMsg", "");
+    $("replyBody").value = ""; replyPicker.clear(); setMsg("replyMsg", "");
   } catch (x) { console.error(x); setMsg("replyMsg", "تعذّر إرسال الجواب. أعد المحاولة.", "err"); }
   if (btn) btn.disabled = false;
 });
 async function deleteThread(id) {
   const rs = await getDocs(collection(db, "threads", id, "replies"));
+  const t = state.threads.find((x) => x.id === id);
+  await deleteFiles([...(t && t.files || []), ...rs.docs.flatMap((d) => d.data().files || [])]);
   const b = writeBatch(db); rs.forEach((d) => b.delete(d.ref)); b.delete(doc(db, "threads", id)); await b.commit();
   toast("تم حذف السؤال"); if (state.thread === id) location.hash = isAdmin && location.hash.startsWith("#admin") ? "admin" : "forum";
 }
-async function deleteReply(tid, rid) {
+async function deleteReply(tid, rid, files) {
+  await deleteFiles(files);
   await deleteDoc(doc(db, "threads", tid, "replies", rid));
   try { await updateDoc(doc(db, "threads", tid), { replyCount: increment(-1) }); } catch (e) { }
   toast("تم حذف الجواب");

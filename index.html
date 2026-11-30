@@ -123,6 +123,8 @@
           <input id="askTitle" maxlength="160" required placeholder="مثال: كيف أشارك الشاشة في Google Meet؟">
           <label for="askBody">التفاصيل</label>
           <textarea id="askBody" rows="5" maxlength="4000" required placeholder="اشرح سؤالك بوضوح…"></textarea>
+          <div class="attach-row"><label class="btn ghost sm file-btn"><input type="file" id="askFiles" multiple accept="image/*,.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt" hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.5l-8.5 8.5a6 6 0 0 1-8.5-8.5L12.5 4a4 4 0 0 1 5.7 5.7L9.7 18.2a2 2 0 0 1-2.8-2.8L15 7.3"/></svg> إرفاق صورة أو ملف</label><span class="att-hint">حتى 3 ملفات · يمكنك لصق لقطة الشاشة مباشرة بـ Ctrl+V</span></div>
+          <div class="att-prev" id="askPrev"></div>
           <div class="row-btns"><button type="submit" class="btn">نشر السؤال</button><button type="button" class="btn ghost" id="askCancel">إلغاء</button></div>
           <p class="form-msg" id="askMsg" role="status"></p>
         </form>
@@ -141,6 +143,8 @@
         <form class="card form" id="replyForm">
           <label for="replyBody">أضف جوابًا أو تعليقًا</label>
           <textarea id="replyBody" rows="4" maxlength="4000" required></textarea>
+          <div class="attach-row"><label class="btn ghost sm file-btn"><input type="file" id="replyFiles" multiple accept="image/*,.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt" hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.5l-8.5 8.5a6 6 0 0 1-8.5-8.5L12.5 4a4 4 0 0 1 5.7 5.7L9.7 18.2a2 2 0 0 1-2.8-2.8L15 7.3"/></svg> إرفاق صورة أو ملف</label><span class="att-hint">حتى 3 ملفات · يمكنك لصق لقطة الشاشة مباشرة بـ Ctrl+V</span></div>
+          <div class="att-prev" id="replyPrev"></div>
           <div class="row-btns"><button type="submit" class="btn">إرسال</button></div>
           <p class="form-msg" id="replyMsg" role="status"></p>
         </form>
