@@ -112,33 +112,50 @@ function orderedSessions() {
   extras.filter((x) => !recs.some((s) => s.n === Number(x.after))).forEach((x) => out.push(x));
   return { recs, out };
 }
+const PALETTE = ["#2563d9", "#0e8f7e", "#7046d0", "#d9482b", "#198a4a", "#c2367a"];
+const ICON_PLAY = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
+const ICON_CAL = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>';
+const ICON_LOCK = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+function iconLine(cls, icon, text) { const p = el("p", cls); p.innerHTML = icon; p.appendChild(el("span", null, text)); return p; }
 function renderSessions() {
   const list = $("sessionsList"); list.textContent = "";
   const { recs, out } = orderedSessions();
   const last = recs.length ? recs[recs.length - 1].n : 0;
   out.forEach((s) => {
-    const extra = s.kind === "extra";
-    const card = el("div", "ses" + (extra ? " extra" : "") + (!extra && s.n === last ? " new" : ""));
-    const top = el("div", "ses-top");
-    top.appendChild(el("span", "num", extra ? "+" : String(s.n)));
-    const info = el("span", "info");
-    const nm = el("span", "name", extra ? (s.title || "توضيح تكميلي") : ("الحصة " + ord(s.n)));
-    if (!extra && s.n === last) nm.appendChild(el("span", "badge", "جديد"));
-    info.appendChild(nm);
-    if (!extra && s.title) info.appendChild(el("span", "sub", s.title));
-    if (s.note) info.appendChild(el("span", "sub", s.note));
-    top.appendChild(info); card.appendChild(top);
-    const acts = el("div", "ses-acts");
-    if (s.url) { const a = el("a", "btn sm", "مشاهدة التسجيل ←"); a.href = s.url; a.target = "_blank"; a.rel = "noopener"; acts.appendChild(a); }
+    const extra = s.kind === "extra", isNew = !extra && s.n === last;
+    const card = el("article", "rec" + (extra ? " extra" : "") + (isNew ? " new" : ""));
+    if (!extra) card.style.setProperty("--c", PALETTE[(s.n - 1) % PALETTE.length]);
+    const head = el("div", "rec-head");
+    const num = el("span", "rec-n", extra ? "+" : String(s.n).padStart(2, "0"));
+    const lab = el("span", "rec-lab");
+    lab.appendChild(el("small", null, extra ? "إضافة" : "الحصة"));
+    lab.appendChild(el("b", ord(s.n).length > 7 && !extra ? "long" : null, extra ? "فيديو إضافي" : ord(s.n)));
+    head.appendChild(num); head.appendChild(lab);
+    if (isNew) head.appendChild(el("span", "rec-badge", "جديد"));
+    const pi = el("span", "rec-pi"); pi.innerHTML = ICON_PLAY; head.appendChild(pi);
+    card.appendChild(head);
+    const body = el("div", "rec-body");
+    const title = extra ? (s.title || "توضيح تكميلي") : (s.title || "تسجيل الحصة المباشرة");
+    body.appendChild(el("h3", "rec-t", title));
+    if (s.note) {
+      const m = s.note.match(/^\s*تسجيل الحصة\s*[·:-]\s*(.+)$/);
+      if (m) body.appendChild(iconLine("rec-date", ICON_CAL, m[1]));
+      else body.appendChild(el("p", "rec-note", s.note));
+    }
+    card.appendChild(body);
+    const acts = el("div", "rec-acts");
+    if (s.url) { const a = el("a", "rec-watch"); a.href = s.url; a.target = "_blank"; a.rel = "noopener"; a.innerHTML = ICON_PLAY; a.appendChild(el("span", null, "مشاهدة التسجيل")); acts.appendChild(a); }
     (s.attachments || []).forEach((att) => { if (!att.url) return; const a = el("a", "att"); a.href = att.url; a.target = "_blank"; a.rel = "noopener"; a.innerHTML = ICON_CLIP; a.appendChild(document.createTextNode(att.title || "مرفق")); acts.appendChild(a); });
     if (acts.children.length) card.appendChild(acts);
     list.appendChild(card);
   });
-  const nx = el("div", "s locked");
-  nx.appendChild(el("span", "num", String(last + 1)));
-  const i2 = el("span", "info"); i2.appendChild(el("span", "name", "الحصة " + ord(last + 1))); i2.appendChild(el("span", "sub", "سيظهر تسجيلها هنا بعد الحصة")); nx.appendChild(i2);
-  nx.appendChild(el("span", "go", "قريبًا")); list.appendChild(nx);
-  $("count").textContent = recs.length ? ("الحصص المنشورة: " + recs.length) : "لم تُنشر أي حصة بعد";
+  const nx = el("article", "rec locked");
+  const h = el("div", "rec-head"); h.appendChild(el("span", "rec-n", String(last + 1).padStart(2, "0")));
+  const l2 = el("span", "rec-lab"); l2.appendChild(el("small", null, "الحصة")); l2.appendChild(el("b", ord(last + 1).length > 7 ? "long" : null, ord(last + 1))); h.appendChild(l2);
+  const lk = el("span", "rec-pi"); lk.innerHTML = ICON_LOCK; h.appendChild(lk); nx.appendChild(h);
+  const b2 = el("div", "rec-body"); b2.appendChild(el("h3", "rec-t", "قريبًا")); b2.appendChild(el("p", "rec-note", "سيظهر تسجيلها هنا بعد الحصة المباشرة")); nx.appendChild(b2);
+  list.appendChild(nx);
+  $("count").textContent = recs.length ? (recs.length + " حصة منشورة") : "لم تُنشر أي حصة بعد";
 }
 
 /* ---------- الدلائل ---------- */

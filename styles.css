@@ -273,3 +273,45 @@ header h1{font-size:clamp(40px,10vw,52px)}
   header h1{font-size:clamp(46px,6vw,80px);line-height:1.15;margin:0 0 14px;white-space:nowrap}
   header .tag{font-size:clamp(17px,1.8vw,23px)}
 }
+/* ===== بطاقات التسجيلات ===== */
+.rec-sec h2{display:flex;align-items:center;gap:12px;font-size:clamp(26px,3.2vw,32px)}
+.sec-ic{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--navy);color:#fff;box-shadow:0 8px 18px -10px rgba(28,42,110,.8)}
+.pill-c{padding:4px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-weight:600;color:var(--ink)}
+.rec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:18px}
+.rec{--c:#24357f;--c-ink:var(--c);position:relative;display:flex;flex-direction:column;min-width:0;border-radius:16px;background:var(--surface);border:1px solid var(--line);overflow:hidden;box-shadow:0 14px 30px -24px rgba(10,16,48,.55);transition:transform .18s,box-shadow .18s}
+.rec:hover{transform:translateY(-3px);box-shadow:0 22px 40px -26px rgba(10,16,48,.7)}
+@media (prefers-color-scheme:dark){.rec{--c-ink:color-mix(in srgb,var(--c) 55%,#fff)}}
+:root[data-theme="dark"] .rec{--c-ink:color-mix(in srgb,var(--c) 55%,#fff)}
+.rec-head{position:relative;display:flex;align-items:center;gap:12px;padding:14px 18px;color:#fff;background:linear-gradient(135deg,var(--c) 0%,color-mix(in srgb,var(--c) 72%,#0a1030) 100%);overflow:hidden}
+.rec-head::after{content:"";position:absolute;inset-inline-end:-30px;top:-40px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.09);pointer-events:none}
+.rec-n{font-family:var(--display);font-size:40px;font-weight:700;line-height:1;letter-spacing:.02em;font-variant-numeric:tabular-nums;text-shadow:0 2px 10px rgba(0,0,0,.18)}
+.rec-lab{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.rec-lab small{font-size:12.5px;opacity:.85}
+.rec-lab b{font-family:var(--display);font-size:20px;font-weight:700}
+.rec-badge{align-self:flex-start;font-size:12px;font-weight:700;color:#1a1300;background:#ffd166;border-radius:999px;padding:1px 10px;box-shadow:0 0 0 3px rgba(255,209,102,.3)}
+.rec-pi{position:relative;z-index:1;margin-inline-start:auto;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);flex:none}
+.rec-body{flex:1;padding:16px 18px 6px;min-width:0}
+.rec-t{margin:0 0 8px;font-family:var(--display);font-size:20px;line-height:1.4;color:var(--ink);overflow-wrap:anywhere}
+.rec-date{display:flex;align-items:center;gap:7px;margin:0;font-size:14.5px;color:var(--muted);font-weight:500}
+.rec-date svg{color:var(--c-ink)}
+.rec-note{margin:0;font-size:14.5px;color:var(--muted);overflow-wrap:anywhere}
+.rec-acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 18px 16px}
+.rec-watch{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none;color:var(--c-ink);background:color-mix(in srgb,var(--c) 11%,transparent);border:1px solid color-mix(in srgb,var(--c) 35%,transparent);transition:background .15s,color .15s}
+.rec-watch:hover,.rec-watch:focus-visible{background:var(--c);color:#fff;border-color:var(--c)}
+.rec-watch:focus-visible{outline:3px solid color-mix(in srgb,var(--c) 45%,transparent);outline-offset:2px}
+.rec .att:hover{border-color:var(--c)}
+.rec.new{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 30%,transparent),0 18px 36px -24px rgba(10,16,48,.7)}
+.rec.extra{--c:#a8670a;border:1.5px dashed color-mix(in srgb,var(--c) 55%,transparent)}
+.rec.extra .rec-head{background:repeating-linear-gradient(135deg,#b7791f 0 14px,#a8670a 14px 28px)}
+.rec.locked{background:var(--locked);border:1.5px dashed var(--line);box-shadow:none}
+.rec.locked:hover{transform:none}
+.rec.locked .rec-head{background:transparent;color:var(--muted)}
+.rec.locked .rec-head::after{display:none}
+.rec.locked .rec-n{text-shadow:none;opacity:.6}
+.rec.locked .rec-pi{background:transparent;border-color:var(--line)}
+.rec.locked .rec-t{color:var(--muted)}
+.rec.locked .rec-body{padding-bottom:18px}
+@media (max-width:520px){.rec-grid{gap:14px}.rec-n{font-size:36px}}
+.rec-lab b{white-space:nowrap}
+.rec-lab b.long{font-size:17px}
+.rec.new .rec-badge{order:3}
